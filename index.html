@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio — Software & Mobile Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        cardBg: '#131d31',
+                        accent: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons untuk ikon pendukung -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-darkBg/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="#" class="font-bold text-lg tracking-tight text-emerald-400">Portfolio<span class="text-slate-100">.dev</span></a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+                <a href="#about" class="hover:text-emerald-400 transition">Tentang</a>
+                <a href="#skills" class="hover:text-emerald-400 transition">Keahlian</a>
+                <a href="#projects" class="hover:text-emerald-400 transition">Proyek</a>
+                <a href="#contact" class="hover:text-emerald-400 transition">Kontak</a>
+            </div>
+            <a href="#contact" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-emerald-500/10">Hubungi Saya</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-5xl mx-auto px-6 pt-32 pb-20 md:py-36 flex flex-col items-start justify-center min-h-[90vh]">
+        <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3.5 py-1.5 rounded-full text-emerald-400 text-xs font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Tersedia untuk Kolaborasi & Proyek Baru
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+            Membangun Solusi <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">Aplikasi Seluler & Sistem</span> yang Andal.
+        </h1>
+        <p class="text-slate-400 text-base md:text-lg max-w-2xl mb-10 leading-relaxed">
+            Seorang pengembang perangkat lunak yang berfokus pada arsitektur sistem seluler, pengembangan antarmuka performa tinggi, serta otomatisasi alur kerja modern.
+        </p>
+        <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2 shadow-lg shadow-emerald-500/20">
+                Jelajahi Proyek <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#about" class="bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold px-6 py-3 rounded-xl transition">
+                Tentang Saya
+            </a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight mb-2">Tentang Saya</h2>
+                <p class="text-emerald-400 text-sm font-medium">Latar Belakang & Pendekatan Kerja</p>
+            </div>
+            <div class="md:col-span-2 space-y-4 text-slate-300 leading-relaxed">
+                <p>
+                    Saya memiliki ketertarikan mendalam dalam merancang aplikasi seluler yang efisien, terstruktur, dan responsif. Pengalaman saya mencakup pengembangan native Android menggunakan Kotlin, pengelolaan state modern, hingga pembangunan utilitas sistem lokal yang fungsional.
+                </p>
+                <p>
+                    Selain pemrograman aplikasi, saya juga terbiasa mengoptimalkan siklus pengembangan perangkat lunak (SDLC) melalui penerapan otomatisasi alur kerja menggunakan skrip kontrol versi dan integrasi berkelanjutan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold tracking-tight mb-2">Keahlian & Teknologi</h2>
+            <p class="text-slate-400 text-sm">Alat dan bahasa pemrograman yang biasa digunakan dalam pengembangan sehari-hari.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-cardBg border border-slate-800 p-5 rounded-xl hover:border-emerald-500/50 transition">
+                <i data-lucide="smartphone" class="w-6 h-6 text-emerald-400 mb-3"></i>
+                <h3 class="font-semibold text-slate-200 mb-1">Android & Kotlin</h3>
+                <p class="text-xs text-slate-400">Jetpack Compose, View Binding, Arsitektur Mobile.</p>
+            </div>
+            <div class="bg-cardBg border border-slate-800 p-5 rounded-xl hover:border-emerald-500/50 transition">
+                <i data-lucide="code-2" class="w-6 h-6 text-emerald-400 mb-3"></i>
+                <h3 class="font-semibold text-slate-200 mb-1">Java & Frontend</h3>
+                <p class="text-xs text-slate-400">Logika Sistem, HTML/CSS, Tailwind CSS, JavaScript.</p>
+            </div>
+            <div class="bg-cardBg border border-slate-800 p-5 rounded-xl hover:border-emerald-500/50 transition">
+                <i data-lucide="git-branch" class="w-6 h-6 text-emerald-400 mb-3"></i>
+                <h3 class="font-semibold text-slate-200 mb-1">Git & DevOps</h3>
+                <p class="text-xs text-slate-400">Manajemen Repositori, GitHub Actions, Otomatisasi.</p>
+            </div>
+            <div class="bg-cardBg border border-slate-800 p-5 rounded-xl hover:border-emerald-500/50 transition">
+                <i data-lucide="cpu" class="w-6 h-6 text-emerald-400 mb-3"></i>
+                <h3 class="font-semibold text-slate-200 mb-1">Lingkungan Lokal</h3>
+                <p class="text-xs text-slate-400">AndroidIDE, Utilitas Debugging, Perangkat Keras.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-800/80">
+        <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight mb-2">Proyek Pilihan</h2>
+                <p class="text-slate-400 text-sm">Beberapa aplikasi dan utilitas yang pernah dikembangkan.</p>
+            </div>
+            <a href="https://github.com/usernameanda" target="_blank" class="text-sm text-emerald-400 hover:underline flex items-center gap-1 font-medium">
+                Lihat Semua di GitHub <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Proyek 1 -->
+            <div class="bg-cardBg border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <i data-lucide="store" class="w-8 h-8 text-emerald-400"></i>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">Mobile App</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition mb-2">Aplikasi Kasir & Manajemen Toko</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Sistem manajemen inventaris lokal dan pencatatan transaksi terstruktur untuk memantau akun pelanggan, catatan utang, serta pencatatan deposit secara real-time.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 text-xs text-slate-300 mb-6">
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Kotlin</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Jetpack Compose</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">SharedPreferences</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 2 -->
+            <div class="bg-cardBg border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <i data-lucide="file-code" class="w-8 h-8 text-emerald-400"></i>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">Frontend Utility</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition mb-2">Utilitas Pembuat & Penyorot Teks</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Aplikasi antarmuka web interaktif yang dilengkapi mesin penyorot sintaks berbasis regular expression kustom serta templat desain siap pakai.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 text-xs text-slate-300 mb-6">
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">JavaScript</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Tailwind CSS</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">RegEx Engine</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 3 -->
+            <div class="bg-cardBg border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <i data-lucide="tv" class="w-8 h-8 text-emerald-400"></i>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">Smart TV Utility</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition mb-2">Kendali Jarak Jauh Android TV</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Aplikasi pengendali jarak jauh berbasis jaringan untuk antarmuka Android TV yang mengimplementasikan protokol komunikasi lokal via jaringan Wi-Fi.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 text-xs text-slate-300 mb-6">
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Polo Protocol</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Java/Kotlin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyek 4 -->
+            <div class="bg-cardBg border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-emerald-500/50 transition group">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <i data-lucide="folder-search" class="w-8 h-8 text-emerald-400"></i>
+                        <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">File Explorer</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 group-hover:text-emerald-400 transition mb-2">Eksplorasi Berkas Performa Tinggi</h3>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Aplikasi pengelola direktori berkas yang dioptimalkan dengan mekanisme *caching* tata letak thumbnail mandiri menggunakan metode penskalaan ukuran sampel agar pemuatan aset berjalan lancar.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 text-xs text-slate-300 mb-6">
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Android SDK</span>
+                        <span class="bg-slate-800 px-3 py-1 rounded-md border border-slate-700/60">Media Caching</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="max-w-5xl mx-auto px-6 py-20 border-t border-slate-800/80 text-center">
+        <h2 class="text-3xl font-bold tracking-tight mb-4">Mari Terhubung</h2>
+        <p class="text-slate-400 max-w-xl mx-auto mb-8 text-sm md:text-base">
+            Tertarik berkolaborasi dalam proyek perangkat lunak, mendiskusikan arsitektur sistem, atau ingin bertanya seputar pengembangan aplikasi? Jangan ragu untuk menghubungi saya.
+        </p>
+        <div class="flex justify-center gap-4">
+            <a href="mailto:emailanda@example.com" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i> Kirim Email
+            </a>
+            <a href="https://github.com/usernameanda" target="_blank" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold px-6 py-3 rounded-xl transition flex items-center gap-2">
+                <i data-lucide="github" class="w-4 h-4"></i> Profil GitHub
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-6 py-8 border-t border-slate-800/80 text-center text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p>&copy; 2026 Portofolio. Dibangun dengan Tailwind CSS & GitHub Pages.</p>
+        <p>Dirancang untuk performa dan kesederhanaan.</p>
+    </footer>
+
+    <!-- Inisialisasi Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
