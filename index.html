@@ -1,12 +1,30 @@
 
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dede Mardiyanto | Mobile Software Developer</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090d16',
+                        cardBg: '#131c2e',
+                        cardHover: '#1a2640',
+                        brandBlue: '#3b82f6',
+                        brandCyan: '#06b6d4',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
         .menu-transition {
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -20,183 +38,286 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white">
+<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="font-bold text-lg flex items-center gap-2">
-                <div class="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></div>
-                <span>dede.dev</span>
-            </div>
+    <!-- Navbar Profesional (Responsive Desktop & Mobile) -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-darkBg/85 border-b border-slate-800/80 shadow-2xl">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
             
-            <div class="hidden sm:flex items-center gap-6 text-sm">
-                <a href="#about" class="text-slate-400 hover:text-white transition-colors">Tentang</a>
-                <a href="#projects" class="text-slate-400 hover:text-white transition-colors">Proyek</a>
-                <a href="#skills" class="text-slate-400 hover:text-white transition-colors">Keahlian</a>
-                <a href="https://github.com/dedemardiyanto10" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all transform hover:scale-105">GitHub</a>
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                    DM
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight text-white block">Dede Mardiyanto</span>
+                    <span class="text-xs text-slate-400 block">Mobile Software Developer</span>
+                </div>
+            </a>
+            
+            <!-- Menu Desktop (Support Mode Desktop Luas) -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#about" class="text-slate-300 hover:text-blue-400 transition-colors">Tentang</a>
+                <a href="#projects" class="text-slate-300 hover:text-blue-400 transition-colors">Proyek</a>
+                <a href="#skills" class="text-slate-300 hover:text-blue-400 transition-colors">Keahlian</a>
+                <a href="https://github.com/dedemardiyanto10" target="_blank" class="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-all transform hover:scale-105 shadow-lg shadow-blue-500/20 flex items-center gap-2">
+                    <i data-lucide="github" class="w-4 h-4"></i> GitHub Profile
+                </a>
             </div>
 
-            <button id="menu-btn" class="sm:hidden p-2 text-slate-300 transition-transform duration-300">
-                <i data-lucide="menu" id="menu-icon"></i>
+            <!-- Tombol Toggle Mobile -->
+            <button id="menu-btn" class="md:hidden p-2.5 text-slate-300 bg-slate-800/50 border border-slate-700/60 rounded-xl transition-transform duration-300">
+                <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <!-- Animated Mobile Menu -->
-        <div id="mobile-menu" class="menu-transition sm:hidden bg-slate-900 border-b border-slate-800">
-            <div class="px-6 py-4 space-y-3">
+        <!-- Animated Mobile Menu (Dropdown) -->
+        <div id="mobile-menu" class="menu-transition md:hidden bg-cardBg border-b border-slate-800 shadow-2xl">
+            <div class="px-6 py-5 space-y-4">
                 <a href="#about" class="mobile-link block text-slate-300 hover:text-blue-400 font-medium transition-colors">Tentang Saya</a>
                 <a href="#projects" class="mobile-link block text-slate-300 hover:text-blue-400 font-medium transition-colors">Proyek Utama</a>
                 <a href="#skills" class="mobile-link block text-slate-300 hover:text-blue-400 font-medium transition-colors">Keahlian Teknis</a>
-                <div class="pt-2 border-t border-slate-800">
-                    <a href="https://github.com/dedemardiyanto10" target="_blank" class="block text-center bg-blue-600 text-white py-2 rounded-xl text-sm font-medium">GitHub Profile</a>
+                <div class="pt-3 border-t border-slate-800">
+                    <a href="https://github.com/dedemardiyanto10" target="_blank" class="block text-center bg-gradient-to-r from-blue-600 to-cyan-500 text-white py-3 rounded-xl text-sm font-semibold shadow-md">
+                        Kunjungi GitHub
+                    </a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-6 py-12 space-y-20">
+    <!-- Main Container (Mode Desktop & Mobile Optimized Max-Width 6xl) -->
+    <main class="max-w-6xl mx-auto px-6 py-16 space-y-28">
+
         <!-- Hero Section -->
-        <header class="space-y-4 pt-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-medium">
-                Mobile Software Developer
+        <header class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center pt-8">
+            <div class="md:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+                    Software Engineering & Mobile Systems
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                    Arsitektur Seluler & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Sistem Perangkat Lunak</span>
+                </h1>
+                <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
+                    Membangun aplikasi seluler native berperforma tinggi, sistem modular terstruktur, dan otomatisasi alur kerja modern dengan standar industri profesional.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#projects" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center gap-2">
+                        Jelajahi Proyek <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://github.com/dedemardiyanto10" target="_blank" class="bg-cardBg hover:bg-cardHover border border-slate-800 text-slate-200 font-semibold px-7 py-3.5 rounded-xl transition-all flex items-center gap-2">
+                        <i data-lucide="github" class="w-4 h-4"></i> Repositori GitHub
+                    </a>
+                </div>
             </div>
-            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-white">
-                Dede <span class="text-blue-500">Mardiyanto</span>
-            </h1>
-            <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
-                Membangun aplikasi seluler berkinerja tinggi, sistem arsitektur modular, dan otomatisasi alur kerja modern menggunakan Kotlin & Jetpack Compose.
-            </p>
+
+            <!-- Kartu Profil / Info Cepat Desktop -->
+            <div class="md:col-span-4 bg-cardBg border border-slate-800/80 p-8 rounded-3xl shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-10 -top-10 w-40 h-40 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-blue-500/20 transition-all"></div>
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i data-lucide="terminal" class="text-blue-400 w-5 h-5"></i> Quick Info
+                </h3>
+                <div class="space-y-4 text-sm text-slate-300">
+                    <div>
+                        <span class="text-xs text-slate-500 block uppercase font-semibold">Fokus Utama</span>
+                        <span class="font-medium text-slate-200">Kotlin, Jetpack Compose, Mobile Architecture</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block uppercase font-semibold">Lingkungan Kerja</span>
+                        <span class="font-medium text-slate-200">AndroidIDE & Git Automation</span>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-500 block uppercase font-semibold">Lokasi Repositori</span>
+                        <a href="https://github.com/dedemardiyanto10" target="_blank" class="text-blue-400 hover:underline font-medium">github.com/dedemardiyanto10</a>
+                    </div>
+                </div>
+            </div>
         </header>
 
         <!-- About Section -->
-        <section id="about" class="space-y-6 scroll-mt-24">
-            <h2 class="text-2xl font-bold flex items-center gap-2 text-white border-b border-slate-800 pb-3">
-                <i data-lucide="user" class="text-blue-500"></i> Tentang Saya
-            </h2>
-            <div class="bg-slate-900/40 border border-slate-800/80 p-6 rounded-2xl text-slate-300 leading-relaxed space-y-4">
-                <p>
-                    Saya adalah seorang pengembang perangkat lunak seluler yang berfokus pada perancangan antarmuka responsif dan performa sistem yang efisien. Berpengalaman dalam membangun aplikasi native Android menggunakan Kotlin serta transisi tata letak ke Jetpack Compose.
-                </p>
-                <p>
-                    Selain pengembangan aplikasi, saya juga terbiasa menangani manajemen data terstruktur, optimasi media lokal, serta otomatisasi alur kerja pengembangan (DevOps/CI/CD) untuk memastikan siklus rilis berjalan lancar.
-                </p>
+        <section id="about" class="space-y-8 scroll-mt-28">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+                    <i data-lucide="user-check" class="text-blue-400 w-7 h-7"></i> Tentang Saya
+                </h2>
+                <p class="text-sm text-slate-400 mt-1">Latar belakang teknis dan pendekatan rekayasa perangkat lunak.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-cardBg/50 border border-slate-800/80 p-8 rounded-3xl leading-relaxed text-slate-300">
+                <div class="space-y-4">
+                    <p>
+                        Saya adalah seorang pengembang perangkat lunak seluler profesional yang mengkhususkan diri pada pengembangan aplikasi native menggunakan <strong class="text-white">Kotlin</strong> dan transisi tata letak modern ke <strong class="text-white">Jetpack Compose</strong>.
+                    </p>
+                    <p>
+                        Komitmen saya adalah menghadirkan kode yang bersih, terstruktur, serta efisien dalam manajemen siklus data aplikasi lokal maupun integrasi perangkat keras jaringan.
+                    </p>
+                </div>
+                <div class="space-y-4">
+                    <p>
+                        Selain penulisan kode antarmuka, saya terbiasa mengelola sistem DevOps mandiri, termasuk konfigurasi skrip otomatisasi alur kerja, pengelolaan riwayat rilis, dan optimasi pemrosesan aset media berkinerja tinggi.
+                    </p>
+                    <p>
+                        Setiap proyek dirancang untuk memastikan kestabilan fungsionalitas, kemudahan pemeliharaan, dan pengalaman pengguna yang optimal.
+                    </p>
+                </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="space-y-6 scroll-mt-24">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h2 class="text-2xl font-bold flex items-center gap-2 text-white">
-                    <i data-lucide="folder-code" class="text-blue-500"></i> Proyek Utama
-                </h2>
-                <span class="text-xs text-slate-500">Selected Works</span>
+        <!-- Projects Section (Grid Desktop Support) -->
+        <section id="projects" class="space-y-8 scroll-mt-28">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+                        <i data-lucide="folder-git-2" class="text-blue-400 w-7 h-7"></i> Proyek Utama
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Daftar portofolio perangkat lunak dan utilitas sistem yang telah dikembangkan.</p>
+                </div>
+                <a href="https://github.com/dedemardiyanto10" target="_blank" class="text-sm text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1.5">
+                    Lihat Semua Repositori <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Proyek 1 -->
-                <div class="group bg-slate-900/50 border border-slate-800 p-6 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                <div class="group bg-cardBg border border-slate-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all hover:-translate-y-1.5 shadow-xl flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-bold text-lg text-white">A3Mart</h3>
-                            <span class="text-xs bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-lg border border-blue-500/20">Mobile App</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-3 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                <i data-lucide="store" class="w-6 h-6"></i>
+                            </span>
+                            <span class="text-xs bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full font-semibold border border-blue-500/20">Mobile Application</span>
                         </div>
-                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">
-                            Sistem inventaris & kasir lokal untuk manajemen transaksi, pencatatan utang, serta deposit akun pelanggan secara terstruktur.
+                        <h3 class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors mb-3">A3Mart</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Sistem kasir dan inventaris lokal terstruktur untuk mengelola pencatatan transaksi penjualan, pemantauan utang (debt tracking), serta deposit akun pelanggan secara real-time.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">Kotlin</span>
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">Jetpack Compose</span>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium">
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Kotlin</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Jetpack Compose</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Persistent Data</span>
                     </div>
                 </div>
 
                 <!-- Proyek 2 -->
-                <div class="group bg-slate-900/50 border border-slate-800 p-6 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                <div class="group bg-cardBg border border-slate-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all hover:-translate-y-1.5 shadow-xl flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-bold text-lg text-white">RVFiles</h3>
-                            <span class="text-xs bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-lg border border-blue-500/20">Explorer</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-3 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                <i data-lucide="folder-search" class="w-6 h-6"></i>
+                            </span>
+                            <span class="text-xs bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full font-semibold border border-cyan-500/20">File Management</span>
                         </div>
-                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">
-                            Aplikasi pengelola direktori berkas dengan optimasi caching thumbnail mandiri menggunakan metode penskalaan sampel untuk performa mulus.
+                        <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-3">RVFiles</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Aplikasi pengelola direktori berkas canggih yang dilengkapi mekanisme caching thumbnail mandiri menggunakan teknik penskalaan sampel untuk performa rendering direktori yang mulus.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">Android SDK</span>
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">Media Caching</span>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium">
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Android SDK</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Media Caching</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Performance Optimization</span>
                     </div>
                 </div>
 
                 <!-- Proyek 3 -->
-                <div class="group bg-slate-900/50 border border-slate-800 p-6 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                <div class="group bg-cardBg border border-slate-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all hover:-translate-y-1.5 shadow-xl flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-bold text-lg text-white">Android TV Controller</h3>
-                            <span class="text-xs bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-lg border border-blue-500/20">IoT Utility</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-3 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                <i data-lucide="tv" class="w-6 h-6"></i>
+                            </span>
+                            <span class="text-xs bg-blue-500/10 text-blue-400 px-3 py-1 rounded-full font-semibold border border-blue-500/20">IoT / Smart TV</span>
                         </div>
-                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">
-                            Kendali jarak jauh berbasis jaringan untuk antarmuka Android TV melalui implementasi protokol komunikasi Polo di jaringan Wi-Fi lokal.
+                        <h3 class="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors mb-3">Android TV Controller</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Utilitas kendali jarak jauh berbasis jaringan nirkabel untuk perangkat Android TV yang mengimplementasikan protokol komunikasi Polo secara lokal melalui jaringan Wi-Fi.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">Polo Protocol</span>
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">Java/Kotlin</span>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium">
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Polo Protocol</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Java/Kotlin</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Network Interface</span>
                     </div>
                 </div>
 
                 <!-- Proyek 4 -->
-                <div class="group bg-slate-900/50 border border-slate-800 p-6 rounded-2xl hover:border-blue-500/50 transition-all hover:-translate-y-1 flex flex-col justify-between">
+                <div class="group bg-cardBg border border-slate-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all hover:-translate-y-1.5 shadow-xl flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="font-bold text-lg text-white">htmlMaker</h3>
-                            <span class="text-xs bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-lg border border-blue-500/20">Frontend</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="p-3 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                <i data-lucide="code-2" class="w-6 h-6"></i>
+                            </span>
+                            <span class="text-xs bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full font-semibold border border-cyan-500/20">Frontend Tool</span>
                         </div>
-                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">
-                            Utilitas penyorot sintaks dan teks parser berbasis ekspresi reguler (RegEx) kustom yang dikompilasi untuk kebutuhan antarmuka web.
+                        <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-3">htmlMaker</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                            Aplikasi utilitas frontend interaktif yang dilengkapi mesin penyorot sintaks dan teks parser berbasis ekspresi reguler (RegEx) kustom untuk mendukung produktivitas web.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2 text-xs">
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">JavaScript</span>
-                        <span class="bg-slate-800 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700/50">RegEx Engine</span>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium">
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">JavaScript</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">RegEx Engine</span>
+                        <span class="bg-slate-900 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-800">Syntax Highlighting</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="space-y-6 scroll-mt-24">
-            <div class="border-b border-slate-800 pb-3">
-                <h2 class="text-2xl font-bold flex items-center gap-2 text-white">
-                    <i data-lucide="cpu" class="text-blue-500"></i> Keahlian Teknis
+        <section id="skills" class="space-y-8 scroll-mt-28">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+                    <i data-lucide="cpu" class="text-blue-400 w-7 h-7"></i> Keahlian Teknis
                 </h2>
+                <p class="text-sm text-slate-400 mt-1">Teknologi, kerangka kerja, dan perangkat pengembangan yang dikuasai.</p>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
-                    <div class="font-semibold text-sm text-white mb-1">Kotlin & Compose</div>
-                    <div class="text-xs text-slate-400">UI Modern</div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-cardBg border border-slate-800/80 p-6 rounded-3xl text-center shadow-lg hover:border-blue-500/50 transition-all">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-bold text-base text-white mb-1">Kotlin & Compose</div>
+                    <div class="text-xs text-slate-400">UI Modern & Native Dev</div>
                 </div>
-                <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
-                    <div class="font-semibold text-sm text-white mb-1">Git Automation</div>
-                    <div class="text-xs text-slate-400">Workflow Script</div>
+                <div class="bg-cardBg border border-slate-800/80 p-6 rounded-3xl text-center shadow-lg hover:border-blue-500/50 transition-all">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+                        <i data-lucide="git-branch" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-bold text-base text-white mb-1">Git Automation</div>
+                    <div class="text-xs text-slate-400">Workflow & CI/CD</div>
                 </div>
-                <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
-                    <div class="font-semibold text-sm text-white mb-1">Architecture</div>
-                    <div class="text-xs text-slate-400">Mobile System</div>
+                <div class="bg-cardBg border border-slate-800/80 p-6 rounded-3xl text-center shadow-lg hover:border-blue-500/50 transition-all">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-4">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-bold text-base text-white mb-1">System Architecture</div>
+                    <div class="text-xs text-slate-400">Modular & Structured Data</div>
                 </div>
-                <div class="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
-                    <div class="font-semibold text-sm text-white mb-1">AndroidIDE</div>
-                    <div class="text-xs text-slate-400">Local Toolchain</div>
+                <div class="bg-cardBg border border-slate-800/80 p-6 rounded-3xl text-center shadow-lg hover:border-blue-500/50 transition-all">
+                    <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+                        <i data-lucide="terminal-square" class="w-6 h-6"></i>
+                    </div>
+                    <div class="font-bold text-base text-white mb-1">AndroidIDE</div>
+                    <div class="text-xs text-slate-400">Local Toolchain & Debug</div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="max-w-4xl mx-auto px-6 py-12 border-t border-slate-800 mt-20 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <!-- Footer Profesional -->
+    <footer class="max-w-6xl mx-auto px-6 py-12 border-t border-slate-800/80 mt-28 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-slate-400">
         <p>&copy; 2026 Dede Mardiyanto. All rights reserved.</p>
-        <a href="https://github.com/dedemardiyanto10" target="_blank" class="hover:text-slate-300 transition-colors">GitHub Profile</a>
+        <div class="flex items-center gap-6">
+            <a href="#about" class="hover:text-blue-400 transition-colors">Tentang</a>
+            <a href="#projects" class="hover:text-blue-400 transition-colors">Proyek</a>
+            <a href="https://github.com/dedemardiyanto10" target="_blank" class="hover:text-blue-400 transition-colors flex items-center gap-1.5 font-medium text-white">
+                <i data-lucide="github" class="w-4 h-4"></i> GitHub Repository
+            </a>
+        </div>
     </footer>
 
+    <!-- Script Interaktif -->
     <script>
         lucide.createIcons();
 
@@ -205,7 +326,7 @@
         const menuIcon = document.getElementById('menu-icon');
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
-        // Toggle Menu dengan animasi buka-tutup yang konsisten
+        // Toggle Menu Mobile dengan animasi buka-tutup
         menuBtn.addEventListener('click', () => {
             const isOpen = mobileMenu.classList.toggle('open');
             menuIcon.setAttribute('data-lucide', isOpen ? 'x' : 'menu');
@@ -213,7 +334,7 @@
             menuBtn.style.transform = isOpen ? 'rotate(90deg)' : 'rotate(0deg)';
         });
 
-        // Menutup menu secara otomatis saat opsi diklik dan mengembalikan ikon
+        // Menutup menu otomatis saat salah satu opsi ditekan
         mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
                 mobileMenu.classList.remove('open');
