@@ -29,18 +29,36 @@
 </head>
 <body class="bg-surface text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white">
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-50 backdrop-blur-md bg-surface/80 border-b border-slate-800">
+    <!-- Top Navigation Bar dengan Menu Mobile Toggle -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-surface/85 border-b border-slate-800">
         <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
             <div class="font-bold tracking-tight text-lg flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-blue-500"></span>
+                <span class="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></span>
                 <span>dede.dev</span>
             </div>
-            <div class="flex items-center gap-4 text-sm">
-                <a href="#projects" class="text-slate-400 hover:text-slate-100 transition">Proyek</a>
-                <a href="#skills" class="text-slate-400 hover:text-slate-100 transition">Keahlian</a>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden sm:flex items-center gap-6 text-sm">
+                <a href="#projects" class="text-slate-400 hover:text-white transition">Proyek</a>
+                <a href="#skills" class="text-slate-400 hover:text-white transition">Keahlian</a>
                 <a href="https://github.com/dedemardiyanto10" target="_blank" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl font-medium transition shadow-sm shadow-blue-500/20 flex items-center gap-1.5">
                     <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                </a>
+            </div>
+
+            <!-- Tombol Toggle Menu Mobile (Hamburger) -->
+            <button id="menu-btn" class="sm:hidden text-slate-300 hover:text-white focus:outline-none p-2 rounded-lg bg-slate-800/50 border border-slate-700/50">
+                <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile yang Dapat Dibuka/Tutup (Openable) -->
+        <div id="mobile-menu" class="hidden sm:hidden bg-card border-b border-slate-800 px-6 py-4 space-y-3 transition-all duration-300 ease-in-out shadow-xl">
+            <a href="#projects" class="mobile-link block text-slate-300 hover:text-blue-400 text-sm font-medium py-1.5">Proyek Utama</a>
+            <a href="#skills" class="mobile-link block text-slate-300 hover:text-blue-400 text-sm font-medium py-1.5">Keahlian Teknis</a>
+            <div class="pt-2 border-t border-slate-700/50">
+                <a href="https://github.com/dedemardiyanto10" target="_blank" class="w-full bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl font-medium transition flex items-center justify-center gap-2 text-sm shadow-sm">
+                    <i data-lucide="github" class="w-4 h-4"></i> Kunjungi GitHub
                 </a>
             </div>
         </div>
@@ -63,7 +81,7 @@
         </header>
 
         <!-- Projects Section -->
-        <section id="projects" class="space-y-6">
+        <section id="projects" class="space-y-6 scroll-mt-24">
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                 <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                     <i data-lucide="folder-git-2" class="w-6 h-6 text-blue-400"></i> Proyek Utama
@@ -73,7 +91,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Project 1 -->
-                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between">
+                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between shadow-md">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-bold text-lg text-white">A3Mart</h3>
@@ -90,7 +108,7 @@
                 </div>
 
                 <!-- Project 2 -->
-                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between">
+                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between shadow-md">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-bold text-lg text-white">RVFiles</h3>
@@ -107,7 +125,7 @@
                 </div>
 
                 <!-- Project 3 -->
-                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between">
+                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between shadow-md">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-bold text-lg text-white">Android TV Controller</h3>
@@ -124,7 +142,7 @@
                 </div>
 
                 <!-- Project 4 -->
-                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between">
+                <div class="bg-card border border-slate-800/80 p-6 rounded-custom hover:border-blue-500/50 transition flex flex-col justify-between shadow-md">
                     <div>
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="font-bold text-lg text-white">htmlMaker</h3>
@@ -143,26 +161,26 @@
         </section>
 
         <!-- Skills Section -->
-        <section id="skills" class="space-y-6">
+        <section id="skills" class="space-y-6 scroll-mt-24">
             <div class="border-b border-slate-800 pb-4">
                 <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
                     <i data-lucide="cpu" class="w-6 h-6 text-blue-400"></i> Keahlian Teknis
                 </h2>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center">
+                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center shadow-md">
                     <div class="font-semibold text-sm text-white mb-1">Kotlin & Compose</div>
                     <div class="text-xs text-slate-400">UI Modern</div>
                 </div>
-                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center">
+                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center shadow-md">
                     <div class="font-semibold text-sm text-white mb-1">Git Automation</div>
                     <div class="text-xs text-slate-400">Workflow Script</div>
                 </div>
-                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center">
+                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center shadow-md">
                     <div class="font-semibold text-sm text-white mb-1">Architecture</div>
                     <div class="text-xs text-slate-400">Mobile System</div>
                 </div>
-                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center">
+                <div class="bg-card border border-slate-800/80 p-4 rounded-xl text-center shadow-md">
                     <div class="font-semibold text-sm text-white mb-1">AndroidIDE</div>
                     <div class="text-xs text-slate-400">Local Toolchain</div>
                 </div>
@@ -179,8 +197,34 @@
 
     </main>
 
+    <!-- Script interaktif untuk membuka/menutup menu navigasi mobile -->
     <script>
         lucide.createIcons();
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Ganti ikon hamburger menjadi close (X) atau sebaliknya
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Tutup menu otomatis ketika salah satu tautan diklik
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
     </script>
 </body>
 </html>
